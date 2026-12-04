@@ -1,0 +1,88 @@
+{
+  "source_classes": [
+    "Black_Scorch",
+    "Fusarium_Wilt",
+    "Healthy",
+    "Leaf_Spots"
+  ],
+  "trained": "2026-11-01, Lojy's models.ipynb",
+  "models": [
+    {
+      "name": "Vision Transformer (ViT-B/16)",
+      "kind": "vit",
+      "files": [
+        "vit_b16.int8.onnx"
+      ],
+      "classes": [
+        "Black_Scorch",
+        "Fusarium_Wilt",
+        "Healthy",
+        "Leaf_Spots"
+      ],
+      "reported": {
+        "accuracy": 91.83,
+        "macro_f1": 91.01
+      },
+      "source_file": "palmsense_vit.pth",
+      "source_sha256": "bd4e7ec842bdc773e1dc3011f68c2142bead9f8b7630cdaad5426cd946bf74b4",
+      "conversion_check": {
+        "onnx_max_difference": 1.989305019378662e-06,
+        "int8_agreement": 1.0,
+        "int8_max_probability_difference": 0.15392589569091797,
+        "int8_median_probability_difference": 0.00709494948387146,
+        "int8_photos_over_5_points": 1
+      },
+      "dataset_photos_matching_folder": 0.967
+    },
+    {
+      "name": "YOLO11 (yolo11n-cls)",
+      "kind": "yolo",
+      "files": [
+        "yolo11n_cls.onnx"
+      ],
+      "classes": [
+        "Black_Scorch",
+        "Fusarium_Wilt",
+        "Healthy",
+        "Leaf_Spots",
+        "Rachis_Blight"
+      ],
+      "reported": {},
+      "source_file": "palmsense_yolo11.pt",
+      "source_sha256": "18ccc343c0f7edb698830fdc5331295994346d682ff5ec49fbd9928b43ab0836",
+      "conversion_check": {
+        "onnx_max_difference": 8.344650268554688e-07,
+        "agreement": 1.0
+      },
+      "dataset_photos_matching_folder": 0.967
+    },
+    {
+      "name": "CNN + SVM (ResNet-50 + SVM)",
+      "kind": "cnn_svm",
+      "files": [
+        "resnet50_features.onnx",
+        "svm.onnx"
+      ],
+      "classes": [
+        "Black_Scorch",
+        "Fusarium_Wilt",
+        "Healthy",
+        "Leaf_Spots"
+      ],
+      "reported": {
+        "accuracy": 86.76,
+        "macro_f1": 85.1
+      },
+      "source_file": "palmsense_cnn_svm.joblib",
+      "source_sha256": "9b2863c92fc8f5be79944dc15054ca617ad8899e46ebde4b50a9e313d51ffce4",
+      "conversion_check": {
+        "weights": "float16",
+        "features_max_difference": 0.019760966300964355,
+        "svm_max_probability_difference": 0.00238078410053455,
+        "svm_median_probability_difference": 0.00013881196181503297,
+        "agreement": 1.0
+      },
+      "dataset_photos_matching_folder": 0.883
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# PalmSense server on a Hugging Face Docker Space, written by
+# scripts/deploy_huggingface.py; edit the template, not the Space's copy.
+# The server code and the model are in the private repository {{code_repo}}.
+# The build downloads its revision {{code_revision}} with the Space secret
+# HF_TOKEN, so this Space holds only this file and README.md.
+FROM python:3.12-slim
+
+# Hugging Face runs the container as user 1000.
+RUN useradd -m -u 1000 user
+WORKDIR /home/user/app
+
+# The versions tested on the development PC; PyTorch without GPU support.
+RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu {{packages}}
+
+RUN --mount=type=secret,id=HF_TOKEN,mode=0444,required=true \
+    python -c "from huggingface_hub import snapshot_download; snapshot_download('{{code_repo}}', revision='{{code_revision}}', local_dir='.', token=open('/run/secrets/HF_TOKEN').read().strip())"
+
+USER user
+# No local network to announce the server on, and no request lines (which
+# carry emails) in the Space logs.
+ENV PALMSENSE_DISCOVERY=0 PYTHONUNBUFFERED=1
+EXPOSE 7860
+CMD ["python", "-B", "-m", "uvicorn", "backend_ai.main:app", "--host", "0.0.0.0", "--port", "7860", "--no-access-log"]
